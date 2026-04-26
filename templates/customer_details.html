@@ -1,0 +1,54 @@
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+<h2>Customer Details</h2>
+
+<div class="card">
+
+    <h3>👤 {{customer.name}}</h3>
+
+    <p><b>📞 Phone:</b> {{customer.phone}}</p>
+    <p><b>📧 Email:</b> {{customer.email}}</p>
+    <p><b>🏙 City:</b> {{customer.city}}</p>
+    <p><b>🌍 State:</b> {{customer.state}}</p>
+    <p><b>🏠 Address:</b> {{customer.address}}</p>
+
+</div>
+
+<!-- 🔥 Loan Details -->
+<h3>💰 Loan Details</h3>
+
+{% if loans %}
+
+    {% for loan in loans %}
+
+        <div class="card">
+
+            <p><b>Total Loan:</b> ₹{{loan.total_amount}}</p>
+            <p><b>Paid:</b> ₹{{loan.paid}}</p>
+            <p><b>Balance:</b> ₹{{loan.total_amount - loan.paid}}</p>
+            <p><b>Status:</b> {{loan.status}}</p>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No Loan Taken 😢</p>
+
+{% endif %}
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

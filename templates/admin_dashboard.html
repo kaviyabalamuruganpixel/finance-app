@@ -1,0 +1,29 @@
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+<h1>Admin Dashboard</h1>
+
+<a href="/all_customers">
+    <div class="card">Total Customers: {{total}}</div>
+</a>
+
+<!-- ✅ IMPORTANT FIX -->
+<a href="/pending_customers">
+    <button>Pending Loans: {{pending}}</button>
+</a>
+
+<a href="/completed_customers">
+    <button>Completed Loans: {{completed}}</button>
+</a>
+
+</div>
+</div>
+
+</body>
+</html>

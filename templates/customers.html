@@ -1,0 +1,45 @@
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+<h2>{{title}}</h2>
+
+{% if customers|length > 0 %}
+
+    {% for c in customers %}
+        <div class="card">
+
+            <h3>👤 {{c.name}}</h3>
+
+            <p><b>📞 Phone:</b> {{c.phone}}</p>
+            <p><b>📧 Email:</b> {{c.email}}</p>
+            <p><b>🏙 City:</b> {{c.city}}</p>
+            <p><b>🌍 State:</b> {{c.state}}</p>
+            <p><b>🏠 Address:</b> {{c.address}}</p>
+
+            <br>
+
+            <!-- View Full Details -->
+            <a href="/customer_details/{{c.id}}">
+                <button>View Full Details 🔍</button>
+            </a>
+
+        </div>
+    {% endfor %}
+
+{% else %}
+
+    <h3>No customers found 😢</h3>
+
+{% endif %}
+
+</div>
+</div>
+
+</body>
+</html>

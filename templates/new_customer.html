@@ -1,0 +1,80 @@
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script>
+function validateForm() {
+    var phone = document.getElementById("phone").value;
+    var aadhaar = document.getElementById("aadhaar").value;
+    var password = document.getElementById("password").value;
+    var confirm = document.getElementById("confirm_password").value;
+
+    if (!/^\d{10}$/.test(phone)) {
+        alert("Phone number must be 10 digits!");
+        return false;
+    }
+
+    if (!/^\d{12}$/.test(aadhaar)) {
+        alert("Aadhaar must be 12 digits!");
+        return false;
+    }
+
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="page">
+    <div class="container">
+    <h2>New Customer Registration</h2>
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        <label>First Name:</label>
+        <input type="text" name="first_name" required>
+
+        <label>Last Name:</label>
+        <input type="text" name="last_name" required>
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone" name="phone" maxlength="10" required>
+
+        <label>Aadhaar Number:</label>
+        <input type="text" id="aadhaar" name="aadhaar" maxlength="12" required>
+
+        <label>Email ID:</label>
+        <input type="email" name="email" required>
+
+        <label>Home Address:</label>
+        <input type="text" name="home_address" required>
+
+        <label>City:</label>
+        <input type="text" name="city" required>
+
+        <label>District:</label>
+        <input type="text" name="district" required>
+
+        <label>State:</label>
+        <input type="text" name="state" required>
+
+        <label>New Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label>Confirm Password:</label>
+        <input type="password" id="confirm_password" name="confirm_password" required>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+</div>
+
+</body>
+</html>

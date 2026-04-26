@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Status</title>
+
+    <!-- Link your existing CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>💳 Loan Status</h2>
+
+        {% if loan %}
+
+            <p><b>Loan Amount:</b> ₹{{loan.amount}}</p>
+            <p><b>Interest Rate:</b> {{loan.interest}}%</p>
+            <p><b>Duration:</b> {{loan.months}} months</p>
+
+            <p><b>EMI:</b> <span class="highlight">₹{{loan.emi}}</span></p>
+
+            <p><b>Total Payable:</b> ₹{{loan.total_amount}}</p>
+            <p><b>Total Interest:</b> ₹{{loan.total_interest}}</p>
+
+            <hr>
+
+            <p><b>Paid:</b> ₹{{loan.paid}}</p>
+
+            <p>
+                <b>Balance:</b> 
+                <span class="danger">₹{{balance}}</span>
+            </p>
+
+            <p>
+                <b>Status:</b>
+                {% if loan.status == 'Completed' %}
+                    <span class="highlight">Completed ✅</span>
+                {% else %}
+                    <span class="danger">Pending ⏳</span>
+                {% endif %}
+            </p>
+
+            {% if loan.status != 'Completed' %}
+            <form action="/pay" method="POST">
+                <button class="btn pay-btn">
+                    Pay EMI (₹{{loan.emi}})
+                </button>
+            </form>
+            {% endif %}
+
+        {% else %}
+
+            <p class="no-loan">No loan found 😔</p>
+
+            <a href="/loan_apply">
+                <button class="btn pay-btn">Apply Loan</button>
+            </a>
+
+        {% endif %}
+
+        <a href="/logout">
+            <button class="btn logout-btn">Logout</button>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

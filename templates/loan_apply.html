@@ -1,0 +1,36 @@
+<html>
+<head>
+    <title>Apply Loan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+    <div class="container">
+
+<h1>Apply Loan</h1>
+<p class="subtitle">Enter details to apply for your loan</p>
+
+<form method="POST" action="/loan_apply">
+
+    <input type="number" name="amount" placeholder="Enter Loan Amount (₹)" min="1000" required>
+
+    <select name="duration" required>
+        <option value="">Select Duration</option>
+        <option>1 month</option>
+        <option>6 months</option>
+        <option>12 months</option>
+        <option>2 years</option>
+        <option>3 years</option>
+    </select>
+
+    <button type="submit">Apply Loan 🚀</button>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>
